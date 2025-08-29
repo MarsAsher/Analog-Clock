@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Analog Clock</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  
+  
+<div class="clock"> 
+<div class="hand hour" id="hour"></div>
+<div class="hand minute" id="minute"></div>
+<div class="hand second" id="second"></div>
+
+<div class="number"> <span style="top:-10px;left:138px;">12</span></div>
+
+<div class="number"> <span style="top:130px;left:270px;">3</span></div>
+<div class="number"> <span style=" top:248px; left:145px">6</span></div>
+<div class="number"> <span style="top:130px; left:20px;">9</span></div>
+
+<div class="number"> <span style="top:20px;left:220px;">1</span></div>
+<div class="number"> <span style="top:20px; right:210px;">11</span></div>
+<div class="number"> <span style="top:233px;left:210px;">5</span></div>
+<div class="number"> <span style="top:235px;left:80px;">7</span></div>
+
+<div class="number"> <span style="top:75px; left:260px;">2</span></div>
+<div class="number"> <span style="top:75px; left:20px;">10</span></div>
+<div class="number"> <span style="top:190px;left:250px;">4</span></div>
+<div class="number"> <span style="top:190px; left:40px;">8</span></div>
+
+</div>
+  
+  
+  
+  <script>
+    const hourEl= document.getElementById("hour");
+const minuteEl = document.getElementById("minute");
+const secondEl = document.getElementById("second");
+
+function updateClock(){
+  const now =new Date();
+  const h = now.getHours() %12;
+  const m = now.getMinutes();
+  const s = now.getSeconds();
+  
+  const hDeg = (h + m / 60) * 30;
+  const mDeg = (m + s / 60) * 6;
+  const sDeg = s * 6;
+  
+  hourEl.style.transform = `rotate(${hDeg}deg)`;
+  minuteEl.style.transform = `rotate(${mDeg}deg)`;
+  secondEl.style.transform = `rotate(${sDeg}deg)`;
+}
+setInterval(updateClock, 1000);
+updateClock();
+  </script>
+</body>
+</html>
